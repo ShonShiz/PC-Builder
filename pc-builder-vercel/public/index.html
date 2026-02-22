@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI подбор ПК</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f4f7fb; font-family: 'Segoe UI', sans-serif; }
+        .card { border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: none; }
+        .result-card { background: white; padding: 20px; border-radius: 15px; margin-top: 20px; }
+        .loading { display: none; }
+        pre { white-space: pre-wrap; word-wrap: break-word; background: #f8f9fa; padding: 15px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card p-4">
+                    <h1 class="text-center mb-4">🖥️ Подбор ПК с помощью ИИ</h1>
+                    <p class="text-muted text-center">Введи бюджет, назначение и страну — нейросеть предложит сборку</p>
+                    
+                    <form id="pcForm">
+                        <div class="mb-3">
+                            <label class="form-label">Бюджет (в USD или RUB)</label>
+                            <input type="text" class="form-control" id="budget" placeholder="например 80000" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Назначение</label>
+                            <select class="form-select" id="purpose">
+                                <option value="игры">Игры</option>
+                                <option value="работа">Работа (офис, программирование)</option>
+                                <option value="универсально">Универсально</option>
+                                <option value="стриминг">Стриминг / монтаж</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Страна</label>
+                            <input type="text" class="form-control" id="country" placeholder="Россия, США и т.п." value="Россия">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Подобрать сборку</button>
+                    </form>
+
+                    <div id="loading" class="loading text-center mt-4">
+                        <div class="spinner-border text-primary" role="status"></div>
+                        <p>ИИ подбирает комплектующие...</p>
+                    </div>
+
+                    <div id="result" class="result-card mt-4" style="display: none;">
+                        <h5>✅ Рекомендация:</h5>
+                        <pre id="recommendation"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
